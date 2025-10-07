@@ -10,11 +10,22 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalException {
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, Object>> IllegalArgumentException(IllegalArgumentException ex){
+    public ResponseEntity<Map<String, Object>> IllegalArgumentException(IllegalArgumentException ex) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
-            .body(Map.of(
-                    "Mensagem", ex.getMessage()
+                .body(Map.of(
+                        "Mensagem", ex.getMessage()
                 ));
 
+
+    }
+
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<Map<String, Object>> RuntimeException(RuntimeException ex) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("Mensagem", ex.getMessage()
+
+                ));
+    }
 }
